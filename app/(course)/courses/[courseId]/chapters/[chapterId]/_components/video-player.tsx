@@ -1,13 +1,19 @@
 "use client";
 
 import axios from "axios";
-import MuxPlayer from "@mux/mux-player-react";
+import dynamic from "next/dynamic";
 import { Clapperboard, Loader2, Lock, VideoOff } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { useConfettiStore } from "@/hooks/use-confetti-store";
 import toast from "react-hot-toast";
+
+// Mux's player stamps a per-render `player-init-time` attribute, so the
+// server HTML never matches the browser's and React reports a hydration
+// error. It can't play anything before JavaScript loads anyway, so render it
+// in the browser only; the spinner below covers the gap.
+const MuxPlayer = dynamic(() => import("@mux/mux-player-react"), { ssr: false });
 
 interface VideoPlayerProps {
   playbackId: string | null;
