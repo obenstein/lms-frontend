@@ -59,7 +59,7 @@ export const VideoPlayer = ({
       );
 
       if (nextChapterId) {
-        toast.success("Mission complete!");
+        toast.success("Video complete! 🎉");
       } else {
         toast.success("GREAT! You have finished the course successfully.");
         confetti.onOpen();
@@ -73,7 +73,7 @@ export const VideoPlayer = ({
   };
 
   if (isLocked) {
-    return <Notice icon={Lock} title="This mission is locked" message={lockMessage} />;
+    return <Notice icon={Lock} title="This video is locked" message={lockMessage} />;
   }
 
   if (!playbackId) {

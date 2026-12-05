@@ -39,7 +39,7 @@ export default async function ChapterIdPage({
         {isCompleted && !isLocked && (
           <div className="mb-6 rounded-2xl bg-green-100 border-2 border-green-200 px-4 py-3 flex items-center gap-3 text-green-800 font-bold">
             <span aria-hidden>🎉</span>
-            Mission Accomplished! You&apos;ve completed this mission.
+            Nice work! You&apos;ve finished this video.
           </div>
         )}
 
@@ -76,7 +76,7 @@ export default async function ChapterIdPage({
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div className="min-w-0">
                   <span className="inline-block bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide mb-2">
-                    Level {chapter.weekNumber} · Mission {chapter.position}
+                    Week {chapter.weekNumber} · Video {chapter.position}
                   </span>
                   <h1 className="text-2xl sm:text-3xl font-black text-slate-800 leading-tight">
                     {chapter.title}
@@ -99,7 +99,7 @@ export default async function ChapterIdPage({
               {chapter.description && (
                 <div className="mt-6 bg-yellow-50 rounded-2xl p-5 sm:p-6 border-2 border-yellow-100">
                   <h2 className="text-lg font-bold text-yellow-800 mb-3 flex items-center gap-2">
-                    <span aria-hidden>📜</span> Mission Briefing
+                    <span aria-hidden>📜</span> About this video
                   </h2>
                   <div className="text-slate-700">
                     <Preview value={chapter.description} />

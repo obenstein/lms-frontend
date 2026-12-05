@@ -68,13 +68,13 @@ export default async function AssignmentDetailPage({
         {existingSubmission && (
           <div className="mb-6 rounded-2xl bg-green-100 border-2 border-green-200 px-4 py-3 flex items-center gap-3 text-green-800 font-bold">
             <span aria-hidden>🎉</span>
-            Mission Accomplished! Submitted on {formatDate(existingSubmission.submittedAt)}.
+            Done! Submitted on {formatDate(existingSubmission.submittedAt)}.
           </div>
         )}
         {isLate && !existingSubmission && (
           <div className="mb-6 rounded-2xl bg-yellow-100 border-2 border-yellow-200 px-4 py-3 flex items-center gap-3 text-yellow-900 font-bold">
             <span aria-hidden>⏰</span>
-            The deadline for this mission has passed. Talk to your teacher if you still need to submit it.
+            The deadline for this assignment has passed. Talk to your teacher if you still need to submit it.
           </div>
         )}
 
@@ -90,7 +90,7 @@ export default async function AssignmentDetailPage({
                         </h1>
                         <p className="text-slate-500 font-bold flex items-center gap-2 mt-1 uppercase tracking-wider text-xs">
                             <Scroll className="h-4 w-4 text-indigo-400" />
-                            Mission Briefing
+                            Assignment Brief
                         </p>
                     </div>
                 </div>
@@ -109,7 +109,7 @@ export default async function AssignmentDetailPage({
                         <Clock className="h-6 w-6" />
                     </div>
                     <div>
-                        <p className="text-xs font-bold text-orange-700 uppercase tracking-wider">Mission Deadline</p>
+                        <p className="text-xs font-bold text-orange-700 uppercase tracking-wider">Deadline</p>
                         <p className="text-lg font-bold text-orange-900">{formatDate(dueDate)}</p>
                     </div>
                 </div>
@@ -120,7 +120,7 @@ export default async function AssignmentDetailPage({
                             <Download className="h-6 w-6" />
                         </div>
                         <div>
-                             <p className="text-xs font-bold text-blue-700 uppercase tracking-wider">Mission Resources</p>
+                             <p className="text-xs font-bold text-blue-700 uppercase tracking-wider">Resources</p>
                              <a
                                 href={assignment.fileUrl}
                                 target="_blank"
@@ -160,7 +160,7 @@ export default async function AssignmentDetailPage({
                <div className="mt-8 pt-8 border-t-2 border-slate-100 border-dashed">
                   <h3 className="text-xl font-black text-slate-800 mb-6 flex items-center gap-2">
                       <Rocket className="h-6 w-6 text-indigo-500" />
-                      Submit Your Mission
+                      Submit Your Assignment
                   </h3>
                   <div className="bg-white p-1 rounded-2xl">
                       <AssignmentSubmissionForm assignmentId={assignmentId} />

@@ -33,7 +33,7 @@ export const ProgressOverview = ({
       </h2>
 
       <p className="font-bold text-sm text-slate-700">
-        Mission {position} of {totalChapters}
+        Video {position} of {totalChapters}
       </p>
       <Progress
         value={(completedChapters / totalChapters) * 100}

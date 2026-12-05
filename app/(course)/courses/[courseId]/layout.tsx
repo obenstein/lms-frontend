@@ -30,7 +30,7 @@ const CourseLayout = async ({ children, params }: LayoutProps) => {
     isUnlocked: week.isUnlocked,
     chapters: week.chapters.map((chapter) => ({
       _id: String(chapter._id),
-      title: chapter.title ?? "Untitled mission",
+      title: chapter.title ?? "Untitled video",
       // Maps are plain objects here (see lib/serialize.ts)
       isCompleted: !!(chapter.isCompleted as unknown as Record<string, boolean>)?.[userId],
     })),

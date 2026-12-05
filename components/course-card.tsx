@@ -70,7 +70,7 @@ export const CourseCard = ({
 
         <div className="flex w-fit items-center gap-1 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100 text-indigo-600 text-sm font-bold mb-4">
           <BookOpen className="h-4 w-4" />
-          {chaptersLength} {chaptersLength === 1 ? "Mission" : "Missions"}
+          {chaptersLength} {chaptersLength === 1 ? "video" : "videos"}
         </div>
 
         {/* Progress */}

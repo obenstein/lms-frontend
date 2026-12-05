@@ -36,13 +36,13 @@ export const CourseSidebar = ({ courseId, title, weeks }: courseSidebarProps) =>
         </div>
       </div>
 
-      <nav aria-label="Course missions" className="flex flex-col w-full p-4 gap-5">
+      <nav aria-label="Course weeks" className="flex flex-col w-full p-4 gap-5">
         <CourseSidebarOverviewLink courseId={courseId} />
 
         {weeks.map((week) => (
           <div key={week.weekNumber}>
             <div className="flex items-center gap-1.5 px-4 mb-1.5 text-xs font-black uppercase tracking-wider text-slate-500">
-              Level {week.weekNumber}
+              Week {week.weekNumber}
               {!week.isUnlocked && <Lock className="h-3 w-3" aria-label="locked" />}
             </div>
             <div className="flex flex-col gap-1">

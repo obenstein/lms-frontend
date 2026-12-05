@@ -128,11 +128,11 @@ export default async function CourseOverviewPage({
             <div className="flex flex-wrap items-center gap-3 mb-6">
               <div className="flex items-center gap-2 bg-indigo-50 px-4 py-2 rounded-2xl border-2 border-indigo-100 text-indigo-700 font-bold">
                 <span aria-hidden>📚</span>
-                {published.length} Mission{published.length !== 1 && "s"}
+                {published.length} video{published.length !== 1 && "s"}
               </div>
               <div className="flex items-center gap-2 bg-purple-50 px-4 py-2 rounded-2xl border-2 border-purple-100 text-purple-700 font-bold">
                 <span aria-hidden>🗺️</span>
-                {weeks.length} Level{weeks.length !== 1 && "s"}
+                {weeks.length} week{weeks.length !== 1 && "s"}
               </div>
             </div>
 
@@ -166,10 +166,10 @@ export default async function CourseOverviewPage({
                       ? "🎉 Amazing! You've completed everything!"
                       : nextChapter
                         ? completedCount === 0
-                          ? "Your first mission is ready. Let's go! 🌟"
+                          ? "Your first video is ready. Let's go! 🌟"
                           : "Keep going! You're doing great! 🌟"
                         : nextLockedWeek
-                          ? `You're all caught up! 🌟 Level ${nextLockedWeek.weekNumber}: ${describeLock(nextLockedWeek, now)}.`
+                          ? `You're all caught up! 🌟 Week ${nextLockedWeek.weekNumber}: ${describeLock(nextLockedWeek, now)}.`
                           : "You're all caught up! 🌟"}
                   </p>
                   {nextChapter && (
@@ -196,7 +196,7 @@ export default async function CourseOverviewPage({
           <section>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-800 pl-3 border-l-8 border-red-400 mb-6 flex items-center gap-3">
               <Radio className="h-7 w-7 text-red-500 shrink-0" />
-              Incoming Transmissions
+              Live Classes
             </h2>
 
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
@@ -271,7 +271,7 @@ export default async function CourseOverviewPage({
           </section>
         )}
 
-        {/* Weekly levels */}
+        {/* Weeks */}
         <section className="space-y-6">
           <h2 className="text-2xl sm:text-3xl font-black text-slate-800 pl-3 border-l-8 border-yellow-400">
             Your Journey Map
@@ -303,7 +303,7 @@ export default async function CourseOverviewPage({
                     </div>
                     <div className="min-w-0">
                       <h3 className="text-xl sm:text-2xl font-black text-slate-600">
-                        Level {week.weekNumber}
+                        Week {week.weekNumber}
                       </h3>
                       <p className="text-sm sm:text-base font-bold text-slate-600">
                         {describeLock(week, now)}
@@ -340,10 +340,10 @@ export default async function CourseOverviewPage({
                       </div>
                       <div>
                         <h3 className={cn("text-xl sm:text-2xl font-black", theme.title)}>
-                          Level {week.weekNumber}
+                          Week {week.weekNumber}
                         </h3>
                         <p className="text-sm sm:text-base font-medium text-slate-600">
-                          {done}/{week.chapters.length} mission
+                          {done}/{week.chapters.length} video
                           {week.chapters.length !== 1 && "s"} done
                         </p>
                       </div>
@@ -421,7 +421,7 @@ export default async function CourseOverviewPage({
                             <Link
                               href={`/courses/${courseId}/chapters/${chapter._id}`}
                               prefetch={false}
-                              aria-label={`${completed ? "Replay" : "Start"} ${chapter.title ?? "mission"}`}
+                              aria-label={`${completed ? "Replay" : "Start"} ${chapter.title ?? "video"}`}
                             >
                               {completed ? "Replay" : "Start!"}
                             </Link>

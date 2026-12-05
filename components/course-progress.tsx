@@ -26,7 +26,7 @@ const sizeByVariant = {
                 colorByVariant[variant || "default"],
                 sizeByVariant[size || "default"]
             )}>
-                {value === 100 ? "Mission Complete! 🏆" : `${Math.round(value)}% complete`}
+                {value === 100 ? "Course Complete! 🏆" : `${Math.round(value)}% complete`}
             </p>
         </div>
     )
