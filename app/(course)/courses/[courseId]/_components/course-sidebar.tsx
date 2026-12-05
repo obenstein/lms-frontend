@@ -1,15 +1,11 @@
-import { Lock } from "lucide-react";
 import { CourseProgress } from "@/components/course-progress";
-import { CourseSidebarItem, CourseSidebarOverviewLink } from "./course-sidebar-item";
+import { CourseSidebarOverviewLink } from "./course-sidebar-item";
+import { CourseSidebarWeeks, type SidebarWeek } from "./course-sidebar-weeks";
 
 interface courseSidebarProps {
   courseId: string;
   title: string;
-  weeks: {
-    weekNumber: number;
-    isUnlocked: boolean;
-    chapters: { _id: string; title: string; isCompleted: boolean }[];
-  }[];
+  weeks: SidebarWeek[];
 }
 
 export const CourseSidebar = ({ courseId, title, weeks }: courseSidebarProps) => {
@@ -17,10 +13,18 @@ export const CourseSidebar = ({ courseId, title, weeks }: courseSidebarProps) =>
   const completedCount = chapters.filter((chapter) => chapter.isCompleted).length;
   const progress = chapters.length > 0 ? (completedCount / chapters.length) * 100 : 0;
 
+  // The student's current week: the first open week with an unfinished video,
+  // or the last open week once everything available is done.
+  const unlocked = weeks.filter((week) => week.isUnlocked);
+  const currentWeekNumber =
+    unlocked.find((week) => week.chapters.some((chapter) => !chapter.isCompleted))?.weekNumber ??
+    unlocked[unlocked.length - 1]?.weekNumber ??
+    null;
+
   return (
-    <div className="h-full border-r-4 border-blue-100 bg-white flex flex-col overflow-y-auto shadow-lg">
-      {/* Header */}
-      <div className="p-6 bg-blue-50/50 border-b-4 border-blue-100">
+    <div className="h-full border-r-4 border-blue-100 bg-white flex flex-col shadow-lg">
+      {/* Header stays put; the week list below scrolls on its own */}
+      <div className="shrink-0 p-6 bg-blue-50/50 border-b-4 border-blue-100">
         <h1 className="font-black text-xl text-slate-800 leading-tight pr-6 md:pr-0">{title}</h1>
 
         <div className="mt-4 bg-white p-4 rounded-2xl border-2 border-blue-100 shadow-sm">
@@ -36,28 +40,9 @@ export const CourseSidebar = ({ courseId, title, weeks }: courseSidebarProps) =>
         </div>
       </div>
 
-      <nav aria-label="Course weeks" className="flex flex-col w-full p-4 gap-5">
+      <nav aria-label="Course weeks" className="flex-1 min-h-0 overflow-y-auto flex flex-col w-full p-4 gap-3">
         <CourseSidebarOverviewLink courseId={courseId} />
-
-        {weeks.map((week) => (
-          <div key={week.weekNumber}>
-            <div className="flex items-center gap-1.5 px-4 mb-1.5 text-sm font-black uppercase tracking-wider text-slate-500">
-              Week {week.weekNumber}
-              {!week.isUnlocked && <Lock className="h-3 w-3" aria-label="locked" />}
-            </div>
-            <div className="flex flex-col gap-1">
-              {week.chapters.map((chapter) => (
-                <CourseSidebarItem
-                  key={chapter._id}
-                  href={`/courses/${courseId}/chapters/${chapter._id}`}
-                  label={chapter.title}
-                  isCompleted={chapter.isCompleted}
-                  isLocked={!week.isUnlocked}
-                />
-              ))}
-            </div>
-          </div>
-        ))}
+        <CourseSidebarWeeks courseId={courseId} weeks={weeks} currentWeekNumber={currentWeekNumber} />
       </nav>
     </div>
   );

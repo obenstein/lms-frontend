@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useCallback, useEffect, useState, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
@@ -20,7 +20,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import axios from "axios";
-import { Loader2, MoreHorizontal, Calendar, Shield, FileText, Search, Users } from "lucide-react";
+import { Loader2, MoreHorizontal, Calendar, Shield, FileText, Search, Users, KeyRound } from "lucide-react";
+import { AddStudentButton, ResetPasswordDialog } from "./student-accounts";
 import Link from "next/link";
 
 interface Student {
@@ -28,27 +29,68 @@ interface Student {
   firstName: string | null;
   lastName: string | null;
   email: string;
+  progress: { courseId: string; title: string; completed: number; total: number }[];
 }
+
+const StudentProgressCell = ({ progress }: { progress: Student["progress"] }) => {
+  if (!progress?.length) {
+    return <span className="text-sm text-muted-foreground">No courses yet</span>;
+  }
+  return (
+    <div className="flex min-w-[180px] flex-col gap-2">
+      {progress.map((course) => {
+        const percent = course.total > 0 ? Math.round((course.completed / course.total) * 100) : 0;
+        return (
+          <div key={course.courseId}>
+            <div className="flex items-baseline justify-between gap-3 text-sm">
+              <span className="truncate font-medium text-slate-700" title={course.title}>
+                {course.title}
+              </span>
+              <span className="shrink-0 text-muted-foreground">
+                {course.completed} / {course.total} videos
+              </span>
+            </div>
+            <div
+              className="mt-1 h-2 w-full overflow-hidden rounded-full bg-slate-100"
+              role="progressbar"
+              aria-valuenow={percent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`${course.title}: ${percent}% watched`}
+            >
+              <div
+                className={percent === 100 ? "h-full bg-emerald-500" : "h-full bg-sky-600"}
+                style={{ width: `${percent}%` }}
+              />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
 
 export const StudentsTable = () => {
   const [students, setStudents] = useState<Student[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
 
-  useEffect(() => {
-    const fetchStudents = async () => {
-      try {
-        const res = await axios.get("/api/teacher/mystudents");
-        setStudents(res.data);
-      } catch (error) {
-        console.error("Failed to fetch students", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const [resetFor, setResetFor] = useState<Student | null>(null);
 
-    fetchStudents();
+  const fetchStudents = useCallback(async () => {
+    try {
+      const res = await axios.get("/api/teacher/mystudents");
+      setStudents(res.data);
+    } catch (error) {
+      console.error("Failed to fetch students", error);
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchStudents();
+  }, [fetchStudents]);
 
   // Filter students based on search term
   const filteredStudents = useMemo(() => {
@@ -87,6 +129,7 @@ export const StudentsTable = () => {
               {filteredStudents.length}
             </Badge>
           </div>
+          <AddStudentButton onCreated={fetchStudents} />
         </div>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -105,6 +148,7 @@ export const StudentsTable = () => {
               <TableRow className="bg-muted/50 hover:bg-muted/50">
                 <TableHead className="font-semibold">Name</TableHead>
                 <TableHead className="font-semibold">Email</TableHead>
+                <TableHead className="font-semibold">Progress</TableHead>
                 <TableHead className="w-[80px] text-center font-semibold">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -127,6 +171,9 @@ export const StudentsTable = () => {
                     </TableCell>
                     <TableCell className="text-muted-foreground">
                       {student.email}
+                    </TableCell>
+                    <TableCell>
+                      <StudentProgressCell progress={student.progress} />
                     </TableCell>
                     <TableCell className="text-center">
                       <DropdownMenu>
@@ -168,6 +215,13 @@ export const StudentsTable = () => {
                               <span>View Submissions</span>
                             </Link>
                           </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onSelect={() => setResetFor(student)}
+                            className="flex items-center cursor-pointer"
+                          >
+                            <KeyRound className="mr-2 h-4 w-4 text-amber-600" />
+                            <span>Reset Password</span>
+                          </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </TableCell>
@@ -175,7 +229,7 @@ export const StudentsTable = () => {
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={3} className="h-32 text-center">
+                  <TableCell colSpan={4} className="h-32 text-center">
                     <div className="flex flex-col items-center justify-center gap-2">
                       <Users className="h-12 w-12 text-muted-foreground/50" />
                       <p className="text-muted-foreground font-medium">
@@ -194,6 +248,11 @@ export const StudentsTable = () => {
           </Table>
         </div>
       </CardContent>
+      <ResetPasswordDialog
+        student={resetFor && { id: resetFor.id, email: resetFor.email, name: getDisplayName(resetFor) }}
+        open={resetFor !== null}
+        onOpenChange={(open) => !open && setResetFor(null)}
+      />
     </Card>
   );
 };

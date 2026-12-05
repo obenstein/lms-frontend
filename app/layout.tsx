@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google'
 import { ClerkProvider } from '@clerk/nextjs'
 import { ToasterProvider } from '@/components/providers/toaster-provider'
 import { ConfettiProvider } from '@/components/providers/confetti-provider'
+import { SingleSessionGuard } from '@/components/single-session-guard'
 import { NextSSRPlugin } from "@uploadthing/react/next-ssr-plugin";
 import { ourFileRouter } from './api/uploadthing/core';
 import { extractRouterConfig } from "uploadthing/server";
@@ -21,11 +22,8 @@ const clerkLocalization = {
       title: 'Sign in to Roboautomators',
       subtitle: 'Log in to see your classes, assignments and progress.',
     },
-  },
-  signUp: {
-    start: {
-      title: 'Create your Roboautomators account',
-      subtitle: 'Set up your student account to get started.',
+    password: {
+      subtitle: 'Enter the password your teacher gave you, or the one you set.',
     },
   },
 }
@@ -45,6 +43,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
 
+        <SingleSessionGuard />
         <ConfettiProvider />
         <ToasterProvider />
            <NextSSRPlugin

@@ -1,8 +1,9 @@
-import { SignUp } from "@clerk/nextjs";
-import { authAppearance } from "../../../_components/clerk-appearance";
+import { redirect } from "next/navigation";
 
+// Public sign-up is off: teachers create student accounts from the Students
+// page. Old links to /sign-up land on sign-in instead.
 const SignUpPage = () => {
-  return <SignUp appearance={authAppearance} />;
+  redirect("/sign-in");
 };
 
 export default SignUpPage;
