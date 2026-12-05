@@ -20,6 +20,7 @@ const NavbarRoutes = () => {
 
   let pageTitle = "My Courses";
   if (isSearchPage) pageTitle = "Explore Courses";
+  if (pathname === "/live-sessions") pageTitle = "Live Sessions";
   if (isTeacherPage) pageTitle = "Teacher Mode";
 
   const displayName =
