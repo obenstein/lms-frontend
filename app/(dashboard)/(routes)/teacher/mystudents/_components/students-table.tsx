@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useCallback, useEffect, useState, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
@@ -20,7 +20,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import axios from "axios";
-import { Loader2, MoreHorizontal, Calendar, Shield, FileText, Search, Users } from "lucide-react";
+import { Loader2, MoreHorizontal, Calendar, Shield, FileText, Search, Users, KeyRound } from "lucide-react";
+import { AddStudentButton, ResetPasswordDialog } from "./student-accounts";
 import Link from "next/link";
 
 interface Student {
@@ -74,20 +75,22 @@ export const StudentsTable = () => {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
 
-  useEffect(() => {
-    const fetchStudents = async () => {
-      try {
-        const res = await axios.get("/api/teacher/mystudents");
-        setStudents(res.data);
-      } catch (error) {
-        console.error("Failed to fetch students", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const [resetFor, setResetFor] = useState<Student | null>(null);
 
-    fetchStudents();
+  const fetchStudents = useCallback(async () => {
+    try {
+      const res = await axios.get("/api/teacher/mystudents");
+      setStudents(res.data);
+    } catch (error) {
+      console.error("Failed to fetch students", error);
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchStudents();
+  }, [fetchStudents]);
 
   // Filter students based on search term
   const filteredStudents = useMemo(() => {
@@ -126,6 +129,7 @@ export const StudentsTable = () => {
               {filteredStudents.length}
             </Badge>
           </div>
+          <AddStudentButton onCreated={fetchStudents} />
         </div>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -211,6 +215,13 @@ export const StudentsTable = () => {
                               <span>View Submissions</span>
                             </Link>
                           </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onSelect={() => setResetFor(student)}
+                            className="flex items-center cursor-pointer"
+                          >
+                            <KeyRound className="mr-2 h-4 w-4 text-amber-600" />
+                            <span>Reset Password</span>
+                          </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </TableCell>
@@ -237,6 +248,11 @@ export const StudentsTable = () => {
           </Table>
         </div>
       </CardContent>
+      <ResetPasswordDialog
+        student={resetFor && { id: resetFor.id, email: resetFor.email, name: getDisplayName(resetFor) }}
+        open={resetFor !== null}
+        onOpenChange={(open) => !open && setResetFor(null)}
+      />
     </Card>
   );
 };
