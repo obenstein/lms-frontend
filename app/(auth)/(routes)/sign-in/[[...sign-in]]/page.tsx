@@ -1,9 +1,8 @@
-import {SignIn} from '@clerk/nextjs'
+import { SignIn } from "@clerk/nextjs";
+import { authAppearance } from "../../../_components/clerk-appearance";
 
-const SignUpPage = () => {
-    return ( 
-        <SignIn />
-     );
-}
- 
-export default SignUpPage;
+const SignInPage = () => {
+  return <SignIn appearance={authAppearance} />;
+};
+
+export default SignInPage;

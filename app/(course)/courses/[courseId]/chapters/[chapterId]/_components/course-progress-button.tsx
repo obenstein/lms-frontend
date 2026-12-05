@@ -36,7 +36,7 @@ export const CourseProgressButton = ({ chapterId,courseId,isCompleted,nextChapte
                 router.push(`/courses/${courseId}/chapters/${nextChapterId}`)
             }
 
-            toast.success(isCompleted ? "Marked as not complete" : "Mission complete!")
+            toast.success(isCompleted ? "Marked as not complete" : "Video complete! 🎉")
             router.refresh()
 
         } catch (error) {

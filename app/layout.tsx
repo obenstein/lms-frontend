@@ -13,6 +13,23 @@ import { extractRouterConfig } from "uploadthing/server";
 
 const inter = Inter({ subsets: ['latin'] })
 
+// Wording for Clerk's sign-in and sign-up cards. Without this the card says
+// "Sign in to <Clerk app name>" and "Welcome back!" even to new users.
+const clerkLocalization = {
+  signIn: {
+    start: {
+      title: 'Sign in to Roboautomators',
+      subtitle: 'Log in to see your classes, assignments and progress.',
+    },
+  },
+  signUp: {
+    start: {
+      title: 'Create your Roboautomators account',
+      subtitle: 'Set up your student account to get started.',
+    },
+  },
+}
+
 export const metadata: Metadata = {
   title: 'LMS Roboautomators',
   description: 'Learn robotics, coding and engineering with Roboautomators',
@@ -24,7 +41,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <ClerkProvider>
+    <ClerkProvider localization={clerkLocalization}>
     <html lang="en">
       <body className={inter.className}>
 

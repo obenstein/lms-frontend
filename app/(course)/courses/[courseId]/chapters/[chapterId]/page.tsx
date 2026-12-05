@@ -30,7 +30,7 @@ export default async function ChapterIdPage({
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
         <Link
           href={`/courses/${courseId}/overview`}
-          className="inline-flex items-center mb-6 px-4 py-2 rounded-full bg-white text-sm text-blue-600 font-bold hover:bg-blue-50 transition-colors shadow-sm border-2 border-blue-100 hover:border-blue-200"
+          className="inline-flex items-center mb-6 px-4 py-2 rounded-full bg-white text-base text-blue-600 font-bold hover:bg-blue-50 transition-colors shadow-sm border-2 border-blue-100 hover:border-blue-200"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
           Back to Journey Map
@@ -39,7 +39,7 @@ export default async function ChapterIdPage({
         {isCompleted && !isLocked && (
           <div className="mb-6 rounded-2xl bg-green-100 border-2 border-green-200 px-4 py-3 flex items-center gap-3 text-green-800 font-bold">
             <span aria-hidden>🎉</span>
-            Mission Accomplished! You&apos;ve completed this mission.
+            Nice work! You&apos;ve finished this video.
           </div>
         )}
 
@@ -51,7 +51,7 @@ export default async function ChapterIdPage({
               <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
               <div className="w-3 h-3 rounded-full bg-green-500"></div>
             </div>
-            <div className="text-slate-400 text-xs font-mono uppercase tracking-widest">
+            <div className="text-slate-400 text-sm font-mono uppercase tracking-widest">
               {isLocked ? "Locked" : "Now Playing"}
             </div>
           </div>
@@ -75,8 +75,8 @@ export default async function ChapterIdPage({
             <div className="bg-white rounded-3xl p-5 sm:p-6 shadow-lg border-b-8 border-r-8 border-indigo-100">
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <span className="inline-block bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide mb-2">
-                    Level {chapter.weekNumber} · Mission {chapter.position}
+                  <span className="inline-block bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wide mb-2">
+                    Week {chapter.weekNumber} · Video {chapter.position}
                   </span>
                   <h1 className="text-2xl sm:text-3xl font-black text-slate-800 leading-tight">
                     {chapter.title}
@@ -99,7 +99,7 @@ export default async function ChapterIdPage({
               {chapter.description && (
                 <div className="mt-6 bg-yellow-50 rounded-2xl p-5 sm:p-6 border-2 border-yellow-100">
                   <h2 className="text-lg font-bold text-yellow-800 mb-3 flex items-center gap-2">
-                    <span aria-hidden>📜</span> Mission Briefing
+                    <span aria-hidden>📜</span> About this video
                   </h2>
                   <div className="text-slate-700">
                     <Preview value={chapter.description} />

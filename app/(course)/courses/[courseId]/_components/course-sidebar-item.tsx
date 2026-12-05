@@ -28,7 +28,7 @@ export const CourseSidebarItem = ({
       prefetch={false}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "group flex items-center gap-x-3 w-full px-3 py-2.5 text-sm font-bold rounded-2xl transition-colors border-2 border-transparent text-slate-600 hover:bg-slate-50",
+        "group flex items-center gap-x-3 w-full px-3 py-2.5 text-base font-bold rounded-2xl transition-colors border-2 border-transparent text-slate-600 hover:bg-slate-50",
         showCompleted && "text-emerald-800 hover:bg-emerald-50",
         isLocked && "font-medium text-slate-500",
         isActive && "bg-blue-50 text-blue-800 border-blue-200 shadow-sm hover:bg-blue-50",
@@ -60,7 +60,7 @@ export const CourseSidebarOverviewLink = ({ courseId }: { courseId: string }) =>
       href={href}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "flex items-center gap-x-3 w-full px-3 py-2.5 text-sm font-bold rounded-2xl transition-colors border-2 border-transparent text-slate-600 hover:bg-slate-50",
+        "flex items-center gap-x-3 w-full px-3 py-2.5 text-base font-bold rounded-2xl transition-colors border-2 border-transparent text-slate-600 hover:bg-slate-50",
         isActive && "bg-blue-50 text-blue-800 border-blue-200 shadow-sm"
       )}
     >

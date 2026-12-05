@@ -29,10 +29,10 @@ export const SideQuest = ({ href, title, points, isSubmitted }: SideQuestProps) 
           {isSubmitted ? "✅" : "⭐"}
         </div>
         <div className="min-w-0">
-          <h5 className={cn("text-sm font-bold", isSubmitted ? "text-green-900" : "text-amber-900")}>
+          <h5 className={cn("text-base font-bold", isSubmitted ? "text-green-900" : "text-amber-900")}>
             Side Quest: {title || "Assignment"}
           </h5>
-          <p className={cn("text-xs font-medium mt-0.5", isSubmitted ? "text-green-700" : "text-amber-700")}>
+          <p className={cn("text-sm font-medium mt-0.5", isSubmitted ? "text-green-700" : "text-amber-700")}>
             {isSubmitted ? "Submitted" : points ? `Reward: ${points} XP` : "Not submitted yet"}
           </p>
         </div>

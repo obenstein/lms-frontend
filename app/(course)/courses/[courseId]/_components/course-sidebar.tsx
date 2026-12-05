@@ -25,10 +25,10 @@ export const CourseSidebar = ({ courseId, title, weeks }: courseSidebarProps) =>
 
         <div className="mt-4 bg-white p-4 rounded-2xl border-2 border-blue-100 shadow-sm">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">
+            <span className="text-sm font-bold text-blue-700 uppercase tracking-wider">
               Your Progress
             </span>
-            <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
+            <span className="text-sm font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
               {completedCount}/{chapters.length}
             </span>
           </div>
@@ -36,13 +36,13 @@ export const CourseSidebar = ({ courseId, title, weeks }: courseSidebarProps) =>
         </div>
       </div>
 
-      <nav aria-label="Course missions" className="flex flex-col w-full p-4 gap-5">
+      <nav aria-label="Course weeks" className="flex flex-col w-full p-4 gap-5">
         <CourseSidebarOverviewLink courseId={courseId} />
 
         {weeks.map((week) => (
           <div key={week.weekNumber}>
-            <div className="flex items-center gap-1.5 px-4 mb-1.5 text-xs font-black uppercase tracking-wider text-slate-500">
-              Level {week.weekNumber}
+            <div className="flex items-center gap-1.5 px-4 mb-1.5 text-sm font-black uppercase tracking-wider text-slate-500">
+              Week {week.weekNumber}
               {!week.isUnlocked && <Lock className="h-3 w-3" aria-label="locked" />}
             </div>
             <div className="flex flex-col gap-1">

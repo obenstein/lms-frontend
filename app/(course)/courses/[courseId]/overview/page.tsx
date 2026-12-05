@@ -105,7 +105,7 @@ export default async function CourseOverviewPage({
         <div>
           <Link
             href="/"
-            className="inline-flex items-center mb-6 text-sm font-bold text-blue-600 hover:bg-blue-50 transition-colors bg-white px-4 py-2 rounded-full border-2 border-blue-100 hover:border-blue-200 shadow-sm"
+            className="inline-flex items-center mb-6 text-base font-bold text-blue-600 hover:bg-blue-50 transition-colors bg-white px-4 py-2 rounded-full border-2 border-blue-100 hover:border-blue-200 shadow-sm"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to My Courses
@@ -113,7 +113,7 @@ export default async function CourseOverviewPage({
 
           {/* Course hero */}
           <div className="bg-white rounded-3xl shadow-xl border-b-8 border-r-8 border-blue-200 p-5 sm:p-8">
-            <div className="inline-block px-4 py-1.5 rounded-full bg-yellow-100 text-yellow-800 font-bold text-sm mb-4 border-2 border-yellow-200">
+            <div className="inline-block px-4 py-1.5 rounded-full bg-yellow-100 text-yellow-800 font-bold text-base mb-4 border-2 border-yellow-200">
               🚀 Let&apos;s Learn!
             </div>
             <h1 className="text-3xl md:text-5xl font-extrabold text-slate-800 mb-4 tracking-tight">
@@ -128,11 +128,11 @@ export default async function CourseOverviewPage({
             <div className="flex flex-wrap items-center gap-3 mb-6">
               <div className="flex items-center gap-2 bg-indigo-50 px-4 py-2 rounded-2xl border-2 border-indigo-100 text-indigo-700 font-bold">
                 <span aria-hidden>📚</span>
-                {published.length} Mission{published.length !== 1 && "s"}
+                {published.length} video{published.length !== 1 && "s"}
               </div>
               <div className="flex items-center gap-2 bg-purple-50 px-4 py-2 rounded-2xl border-2 border-purple-100 text-purple-700 font-bold">
                 <span aria-hidden>🗺️</span>
-                {weeks.length} Level{weeks.length !== 1 && "s"}
+                {weeks.length} week{weeks.length !== 1 && "s"}
               </div>
             </div>
 
@@ -142,7 +142,7 @@ export default async function CourseOverviewPage({
                   <span className="font-bold text-green-800 flex items-center gap-2">
                     <span aria-hidden>🏆</span> Your Adventure Progress
                   </span>
-                  <span className="text-sm font-bold text-green-700 bg-white px-3 py-1 rounded-full border border-green-200">
+                  <span className="text-base font-bold text-green-700 bg-white px-3 py-1 rounded-full border border-green-200">
                     {completedCount}/{published.length} completed
                   </span>
                 </div>
@@ -161,15 +161,15 @@ export default async function CourseOverviewPage({
                 </div>
 
                 <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <p className="text-green-800 font-medium text-sm">
+                  <p className="text-green-800 font-medium text-base">
                     {progress === 100
                       ? "🎉 Amazing! You've completed everything!"
                       : nextChapter
                         ? completedCount === 0
-                          ? "Your first mission is ready. Let's go! 🌟"
+                          ? "Your first video is ready. Let's go! 🌟"
                           : "Keep going! You're doing great! 🌟"
                         : nextLockedWeek
-                          ? `You're all caught up! 🌟 Level ${nextLockedWeek.weekNumber}: ${describeLock(nextLockedWeek, now)}.`
+                          ? `You're all caught up! 🌟 Week ${nextLockedWeek.weekNumber}: ${describeLock(nextLockedWeek, now)}.`
                           : "You're all caught up! 🌟"}
                   </p>
                   {nextChapter && (
@@ -196,7 +196,7 @@ export default async function CourseOverviewPage({
           <section>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-800 pl-3 border-l-8 border-red-400 mb-6 flex items-center gap-3">
               <Radio className="h-7 w-7 text-red-500 shrink-0" />
-              Incoming Transmissions
+              Live Classes
             </h2>
 
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
@@ -229,7 +229,7 @@ export default async function CourseOverviewPage({
                         </h3>
                         <span
                           className={cn(
-                            "text-xs font-bold uppercase tracking-wider",
+                            "text-sm font-bold uppercase tracking-wider",
                             ended ? "text-slate-500" : "text-red-500"
                           )}
                         >
@@ -238,7 +238,7 @@ export default async function CourseOverviewPage({
                       </div>
                     </div>
 
-                    <div className="space-y-2 text-sm text-slate-600 font-medium">
+                    <div className="space-y-2 text-base text-slate-600 font-medium">
                       <div className="flex items-center gap-2">
                         <Calendar className="h-4 w-4 shrink-0 text-slate-400" />
                         {date.toLocaleDateString("en-US", {
@@ -271,7 +271,7 @@ export default async function CourseOverviewPage({
           </section>
         )}
 
-        {/* Weekly levels */}
+        {/* Weeks */}
         <section className="space-y-6">
           <h2 className="text-2xl sm:text-3xl font-black text-slate-800 pl-3 border-l-8 border-yellow-400">
             Your Journey Map
@@ -303,9 +303,9 @@ export default async function CourseOverviewPage({
                     </div>
                     <div className="min-w-0">
                       <h3 className="text-xl sm:text-2xl font-black text-slate-600">
-                        Level {week.weekNumber}
+                        Week {week.weekNumber}
                       </h3>
-                      <p className="text-sm sm:text-base font-bold text-slate-600">
+                      <p className="text-base font-bold text-slate-600">
                         {describeLock(week, now)}
                       </p>
                     </div>
@@ -314,7 +314,7 @@ export default async function CourseOverviewPage({
                     {week.chapters.map((chapter) => (
                       <li
                         key={chapter._id}
-                        className="rounded-xl border-2 border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-500"
+                        className="rounded-xl border-2 border-slate-200 bg-white px-4 py-2.5 text-base font-medium text-slate-500"
                       >
                         {chapter.title}
                       </li>
@@ -340,17 +340,17 @@ export default async function CourseOverviewPage({
                       </div>
                       <div>
                         <h3 className={cn("text-xl sm:text-2xl font-black", theme.title)}>
-                          Level {week.weekNumber}
+                          Week {week.weekNumber}
                         </h3>
-                        <p className="text-sm sm:text-base font-medium text-slate-600">
-                          {done}/{week.chapters.length} mission
+                        <p className="text-base font-medium text-slate-600">
+                          {done}/{week.chapters.length} video
                           {week.chapters.length !== 1 && "s"} done
                         </p>
                       </div>
                     </div>
                     <span
                       className={cn(
-                        "shrink-0 px-3 sm:px-4 py-1.5 text-xs sm:text-sm rounded-xl font-bold border-2",
+                        "shrink-0 px-3 sm:px-4 py-1.5 text-base rounded-xl font-bold border-2",
                         isWeekDone
                           ? "bg-green-100 text-green-800 border-green-200"
                           : "bg-white text-slate-700 border-slate-200"
@@ -401,7 +401,7 @@ export default async function CourseOverviewPage({
                                 {chapter.title}
                               </h4>
                               {summary && (
-                                <p className="text-sm text-slate-500 mt-1 line-clamp-2 sm:line-clamp-1 font-medium">
+                                <p className="text-base text-slate-500 mt-1 line-clamp-2 sm:line-clamp-1 font-medium">
                                   {summary}
                                 </p>
                               )}
@@ -421,7 +421,7 @@ export default async function CourseOverviewPage({
                             <Link
                               href={`/courses/${courseId}/chapters/${chapter._id}`}
                               prefetch={false}
-                              aria-label={`${completed ? "Replay" : "Start"} ${chapter.title ?? "mission"}`}
+                              aria-label={`${completed ? "Replay" : "Start"} ${chapter.title ?? "video"}`}
                             >
                               {completed ? "Replay" : "Start!"}
                             </Link>

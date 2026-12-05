@@ -20,8 +20,8 @@ export const ResourcesCard = ({ attachments }: ResourcesCardProps) => {
               className="group flex items-center gap-3 rounded-2xl border-2 border-blue-100 bg-blue-50 px-4 py-3 text-blue-800 hover:border-blue-300 hover:bg-blue-100 transition-colors"
             >
               <File className="w-5 h-5 shrink-0" />
-              <span className="min-w-0 flex-1 truncate text-sm font-bold">{name}</span>
-              <span className="shrink-0 rounded-md bg-white px-2 py-0.5 text-xs font-bold text-blue-600">
+              <span className="min-w-0 flex-1 truncate text-base font-bold">{name}</span>
+              <span className="shrink-0 rounded-md bg-white px-2 py-0.5 text-sm font-bold text-blue-600">
                 {extension}
               </span>
               <Download className="w-4 h-4 shrink-0 opacity-60 group-hover:opacity-100" />

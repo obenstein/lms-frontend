@@ -52,7 +52,7 @@ export const getChapters = async ({ userId, chapterId, courseId }: GetChaptersPr
       const neighbourStatus = getStatus(id);
       return {
         _id: id,
-        title: neighbour.title ?? "Untitled mission",
+        title: neighbour.title ?? "Untitled video",
         isLocked: !neighbourStatus.isUnlocked,
         lockMessage: describeLock(neighbourStatus, now),
       };
@@ -70,7 +70,7 @@ export const getChapters = async ({ userId, chapterId, courseId }: GetChaptersPr
     const submittedIds = new Set(submissions.map((s) => String(s.assignmentId)));
 
     return {
-      title: chapter.title ?? "Untitled mission",
+      title: chapter.title ?? "Untitled video",
       description: chapter.description ?? "",
       weekNumber: status.weekNumber,
       isCompleted: !!chapter.isCompleted?.get(userId),

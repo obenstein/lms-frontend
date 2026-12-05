@@ -1,34 +1,30 @@
 "use client";
 
-import { UserButton, useAuth } from "@clerk/nextjs";
+import { SignOutButton, UserButton, useAuth, useUser } from "@clerk/nextjs";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { LogOut } from "lucide-react";
+import { ArrowLeft, GraduationCap, Home, LogOut } from "lucide-react";
 import Link from "next/link";
 import { isTeacher } from "@/lib/teacher";
 
 const NavbarRoutes = () => {
   const pathname = usePathname();
-  const { isLoaded, userId } = useAuth()
+  const { isLoaded, userId } = useAuth();
+  const { user } = useUser();
+
   const isSearchPage = pathname === "/search";
   const isTeacherPage = pathname?.startsWith("/teacher");
-  const isCoursePage = pathname?.includes("/courses");
+  // Course pages render their own title (the course name) in CourseNavbar.
+  const isCoursePage = pathname?.startsWith("/courses");
+  const userIsTeacher = isTeacher(userId);
 
-  // If we are in a course layout, the CourseNavbar handles the title (showing course name).
-  // So we might not need to show "Classroom" here if it duplicates.
-  // However, NavbarRoutes is used in both.
-  // Let's check if we are in the dashboard layout or course layout.
-  // Actually, CourseNavbar renders NavbarRoutes.
-  // We can pass a prop or just hide the title if we are in a course page, 
-  // BUT CourseNavbar puts the title *outside* NavbarRoutes.
-  // So we should hide the title in NavbarRoutes if it's a course page.
-
-  let pageTitle = "Mission Control";
+  let pageTitle = "My Courses";
   if (isSearchPage) pageTitle = "Explore Courses";
   if (isTeacherPage) pageTitle = "Teacher Mode";
 
-  // If it's a course page, we don't want to show "Classroom" here because CourseNavbar shows the specific course title.
-  // So we'll keep pageTitle as is, but conditionally render.
+  const displayName =
+    user?.fullName || user?.firstName || user?.primaryEmailAddress?.emailAddress || "";
+  const role = userIsTeacher ? "Teacher" : "Student";
 
   return (
     <>
@@ -38,21 +34,52 @@ const NavbarRoutes = () => {
         </div>
       )}
 
-
-      <div className="flex items-center gap-x-2 ml-auto">
-        {isTeacherPage || isCoursePage ? (
+      <div className="flex items-center gap-x-1 sm:gap-x-2 ml-auto">
+        {/* Where to go next: clear labels instead of a generic "Exit" */}
+        {isTeacherPage ? (
           <Button size="sm" variant="ghost" asChild>
             <Link href="/">
-              <LogOut className="h-4 w-4 mr-2" />
-              Exit
+              <ArrowLeft className="h-4 w-4 sm:mr-2" aria-hidden />
+              <span className="sr-only sm:not-sr-only">Back to student view</span>
             </Link>
           </Button>
-        ) : isTeacher(userId) ? (
+        ) : isCoursePage ? (
           <Button size="sm" variant="ghost" asChild>
-            <Link href="/teacher/courses">Teacher Mode</Link>
+            <Link href="/">
+              <Home className="h-4 w-4 sm:mr-2" aria-hidden />
+              <span className="sr-only sm:not-sr-only">Home</span>
+            </Link>
+          </Button>
+        ) : userIsTeacher ? (
+          <Button size="sm" variant="ghost" asChild>
+            <Link href="/teacher/courses">
+              <GraduationCap className="h-4 w-4 sm:mr-2" aria-hidden />
+              <span className="sr-only sm:not-sr-only">Teacher Mode</span>
+            </Link>
           </Button>
         ) : null}
-        <UserButton afterSignOutUrl="/" />
+
+        {isLoaded && userId && (
+          <>
+            {/* Who is signed in, and as what */}
+            {displayName && (
+              <div className="hidden lg:flex flex-col items-end leading-tight ml-2 mr-1">
+                <span className="max-w-[12rem] truncate text-sm font-semibold text-slate-700">
+                  {displayName}
+                </span>
+                <span className="text-xs font-medium text-slate-500">{role}</span>
+              </div>
+            )}
+            <UserButton afterSignOutUrl="/" />
+            <SignOutButton redirectUrl="/sign-in">
+              <Button size="sm" variant="outline" className="ml-1">
+                <LogOut className="h-4 w-4 sm:mr-2" aria-hidden />
+                <span className="sr-only sm:not-sr-only">Log out</span>
+              </Button>
+            </SignOutButton>
+          </>
+        )}
+
         {isLoaded && !userId && (
           <Button size="sm" asChild>
             <Link href="/sign-in">Sign in</Link>

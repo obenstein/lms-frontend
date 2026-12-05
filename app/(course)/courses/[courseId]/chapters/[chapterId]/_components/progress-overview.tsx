@@ -32,8 +32,8 @@ export const ProgressOverview = ({
         <span aria-hidden>🗺️</span> Adventure Map
       </h2>
 
-      <p className="font-bold text-sm text-slate-700">
-        Mission {position} of {totalChapters}
+      <p className="font-bold text-base text-slate-700">
+        Video {position} of {totalChapters}
       </p>
       <Progress
         value={(completedChapters / totalChapters) * 100}
@@ -41,17 +41,17 @@ export const ProgressOverview = ({
         className="h-2.5 mt-2"
         aria-label="Course progress"
       />
-      <p className="mt-2 text-xs font-medium text-slate-500">{completedChapters} completed</p>
+      <p className="mt-2 text-sm font-medium text-slate-500">{completedChapters} completed</p>
 
       <div className="mt-5 space-y-3">
         {nextChapter &&
           (nextChapter.isLocked ? (
             <div className="rounded-2xl border-2 border-slate-200 bg-slate-50 p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+              <p className="text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
                 <Lock className="h-3 w-3" /> Up next
               </p>
               <p className="mt-1 font-bold text-slate-600 leading-snug">{nextChapter.title}</p>
-              <p className="mt-1 text-sm text-slate-500">{nextChapter.lockMessage}</p>
+              <p className="mt-1 text-base text-slate-500">{nextChapter.lockMessage}</p>
             </div>
           ) : (
             <Link
@@ -59,7 +59,7 @@ export const ProgressOverview = ({
               prefetch={false}
               className="group block rounded-2xl border-2 border-purple-200 bg-purple-50 p-4 hover:border-purple-300 hover:bg-purple-100 transition-colors"
             >
-              <p className="text-xs font-bold uppercase tracking-wider text-purple-700 flex items-center justify-between">
+              <p className="text-sm font-bold uppercase tracking-wider text-purple-700 flex items-center justify-between">
                 Up next
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </p>
@@ -71,7 +71,7 @@ export const ProgressOverview = ({
           <Link
             href={`/courses/${courseId}/chapters/${previousChapter._id}`}
             prefetch={false}
-            className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-sm font-bold text-slate-600 hover:text-purple-700 transition-colors"
+            className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-base font-bold text-slate-600 hover:text-purple-700 transition-colors"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" />
             <span className="truncate">{previousChapter.title}</span>

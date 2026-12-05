@@ -82,7 +82,9 @@ const ImageForm = ({ intialData, courseId }: imageFormProps) => {
             }}
             />
             <div className="text-xs mt-4 text-muted-foreground">
-                16:9 aspect ration recommended
+                Use a 16:9 photo, at least 1280 x 720, with no text on it. The
+                course title is shown under the image, and every course card
+                is cropped to the same 16:9 size.
             </div>
         </div>
       )}

@@ -13,8 +13,8 @@ const colorByVariant = {
 }
 
 const sizeByVariant = {
-    default: "text-sm",
-    sm: "text-xs"
+    default: "text-base",
+    sm: "text-sm"
 }
 
  export const CourseProgress = ({ value, variant, size }: courseProgressProps) => {
@@ -26,7 +26,7 @@ const sizeByVariant = {
                 colorByVariant[variant || "default"],
                 sizeByVariant[size || "default"]
             )}>
-                {value === 100 ? "Mission Complete! 🏆" : `${Math.round(value)}% complete`}
+                {value === 100 ? "Course Complete! 🏆" : `${Math.round(value)}% complete`}
             </p>
         </div>
     )
