@@ -28,7 +28,46 @@ interface Student {
   firstName: string | null;
   lastName: string | null;
   email: string;
+  progress: { courseId: string; title: string; completed: number; total: number }[];
 }
+
+const StudentProgressCell = ({ progress }: { progress: Student["progress"] }) => {
+  if (!progress?.length) {
+    return <span className="text-sm text-muted-foreground">No courses yet</span>;
+  }
+  return (
+    <div className="flex min-w-[180px] flex-col gap-2">
+      {progress.map((course) => {
+        const percent = course.total > 0 ? Math.round((course.completed / course.total) * 100) : 0;
+        return (
+          <div key={course.courseId}>
+            <div className="flex items-baseline justify-between gap-3 text-sm">
+              <span className="truncate font-medium text-slate-700" title={course.title}>
+                {course.title}
+              </span>
+              <span className="shrink-0 text-muted-foreground">
+                {course.completed} / {course.total} videos
+              </span>
+            </div>
+            <div
+              className="mt-1 h-2 w-full overflow-hidden rounded-full bg-slate-100"
+              role="progressbar"
+              aria-valuenow={percent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`${course.title}: ${percent}% watched`}
+            >
+              <div
+                className={percent === 100 ? "h-full bg-emerald-500" : "h-full bg-sky-600"}
+                style={{ width: `${percent}%` }}
+              />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
 
 export const StudentsTable = () => {
   const [students, setStudents] = useState<Student[]>([]);
@@ -105,6 +144,7 @@ export const StudentsTable = () => {
               <TableRow className="bg-muted/50 hover:bg-muted/50">
                 <TableHead className="font-semibold">Name</TableHead>
                 <TableHead className="font-semibold">Email</TableHead>
+                <TableHead className="font-semibold">Progress</TableHead>
                 <TableHead className="w-[80px] text-center font-semibold">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -127,6 +167,9 @@ export const StudentsTable = () => {
                     </TableCell>
                     <TableCell className="text-muted-foreground">
                       {student.email}
+                    </TableCell>
+                    <TableCell>
+                      <StudentProgressCell progress={student.progress} />
                     </TableCell>
                     <TableCell className="text-center">
                       <DropdownMenu>
@@ -175,7 +218,7 @@ export const StudentsTable = () => {
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={3} className="h-32 text-center">
+                  <TableCell colSpan={4} className="h-32 text-center">
                     <div className="flex flex-col items-center justify-center gap-2">
                       <Users className="h-12 w-12 text-muted-foreground/50" />
                       <p className="text-muted-foreground font-medium">
