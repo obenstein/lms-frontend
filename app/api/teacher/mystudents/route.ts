@@ -23,6 +23,7 @@ export async function GET() {
         // so every student showed as their email prefix.
         firstName: u.firstName,
         lastName: u.lastName,
+        username: u.username,
         email: u.emailAddresses[0]?.emailAddress ?? "",
         avatar: u.imageUrl,
         createdAt: u.createdAt,

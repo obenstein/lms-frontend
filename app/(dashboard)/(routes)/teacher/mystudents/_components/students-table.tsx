@@ -29,6 +29,7 @@ interface Student {
   firstName: string | null;
   lastName: string | null;
   email: string;
+  username?: string | null;
   progress: { courseId: string; title: string; completed: number; total: number }[];
 }
 
@@ -98,6 +99,7 @@ export const StudentsTable = () => {
     
     return students.filter((student) =>
       student.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (student.username && student.username.toLowerCase().includes(searchTerm.toLowerCase())) ||
       (student.firstName && student.firstName.toLowerCase().includes(searchTerm.toLowerCase())) ||
       (student.lastName && student.lastName.toLowerCase().includes(searchTerm.toLowerCase()))
     );
@@ -134,7 +136,7 @@ export const StudentsTable = () => {
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search students by name or email..."
+            placeholder="Search students by name, username or email..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="pl-10 max-w-md"
@@ -166,7 +168,12 @@ export const StudentsTable = () => {
                             {getDisplayName(student).charAt(0).toUpperCase()}
                           </span>
                         </div>
-                        {getDisplayName(student)}
+                        <div className="flex flex-col">
+                          <span>{getDisplayName(student)}</span>
+                          {student.username && (
+                            <span className="font-mono text-xs text-muted-foreground">@{student.username}</span>
+                          )}
+                        </div>
                       </div>
                     </TableCell>
                     <TableCell className="text-muted-foreground">
@@ -249,7 +256,7 @@ export const StudentsTable = () => {
         </div>
       </CardContent>
       <ResetPasswordDialog
-        student={resetFor && { id: resetFor.id, email: resetFor.email, name: getDisplayName(resetFor) }}
+        student={resetFor && { id: resetFor.id, email: resetFor.email, username: resetFor.username, name: getDisplayName(resetFor) }}
         open={resetFor !== null}
         onOpenChange={(open) => !open && setResetFor(null)}
       />
