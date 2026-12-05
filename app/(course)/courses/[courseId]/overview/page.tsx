@@ -295,7 +295,8 @@ export default async function CourseOverviewPage({
               return (
                 <div
                   key={week.weekNumber}
-                  className="rounded-3xl bg-slate-50 border-4 border-slate-200 p-4 sm:p-6"
+                  id={`week-${week.weekNumber}`}
+                  className="scroll-mt-28 rounded-3xl bg-slate-50 border-4 border-slate-200 p-4 sm:p-6"
                 >
                   <div className="flex items-center gap-4">
                     <div className="shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center bg-slate-200 text-slate-500">
@@ -327,8 +328,9 @@ export default async function CourseOverviewPage({
             return (
               <div
                 key={week.weekNumber}
+                id={`week-${week.weekNumber}`}
                 className={cn(
-                  "rounded-3xl overflow-hidden bg-white border-b-8 border-r-8 shadow-lg",
+                  "scroll-mt-28 rounded-3xl overflow-hidden bg-white border-b-8 border-r-8 shadow-lg",
                   theme.border
                 )}
               >
