@@ -29,16 +29,19 @@ export const columns: ColumnDef<course>[] = [
         </Button>
       )
     },
+    cell: ({ row }) => (
+      <div className="px-4 font-medium text-slate-800">{row.original.title}</div>
+    ),
   },
   {
     accessorKey: "isPublished",
-   header: ({ column }) => {
+    header: ({ column }) => {
       return (
         <Button
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Published
+          Status
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       )
@@ -46,9 +49,14 @@ export const columns: ColumnDef<course>[] = [
     cell: ({ row }) => {
         const { isPublished } = row.original
 
+        // px-4 matches the header button's padding so the badge sits
+        // directly under the "Status" label.
         return(
-            <div className="flex items-center justify-center">
-            <Badge className={cn("px-3",isPublished && "bg-sky-700")}>
+            <div className="px-4">
+            <Badge
+              variant={isPublished ? "default" : "secondary"}
+              className={cn("px-3", isPublished && "bg-sky-700 hover:bg-sky-700")}
+            >
                 {isPublished ? "Published" : "Draft"}
             </Badge>
             </div>
