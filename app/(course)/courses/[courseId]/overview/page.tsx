@@ -105,7 +105,7 @@ export default async function CourseOverviewPage({
         <div>
           <Link
             href="/"
-            className="inline-flex items-center mb-6 text-sm font-bold text-blue-600 hover:bg-blue-50 transition-colors bg-white px-4 py-2 rounded-full border-2 border-blue-100 hover:border-blue-200 shadow-sm"
+            className="inline-flex items-center mb-6 text-base font-bold text-blue-600 hover:bg-blue-50 transition-colors bg-white px-4 py-2 rounded-full border-2 border-blue-100 hover:border-blue-200 shadow-sm"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to My Courses
@@ -113,7 +113,7 @@ export default async function CourseOverviewPage({
 
           {/* Course hero */}
           <div className="bg-white rounded-3xl shadow-xl border-b-8 border-r-8 border-blue-200 p-5 sm:p-8">
-            <div className="inline-block px-4 py-1.5 rounded-full bg-yellow-100 text-yellow-800 font-bold text-sm mb-4 border-2 border-yellow-200">
+            <div className="inline-block px-4 py-1.5 rounded-full bg-yellow-100 text-yellow-800 font-bold text-base mb-4 border-2 border-yellow-200">
               🚀 Let&apos;s Learn!
             </div>
             <h1 className="text-3xl md:text-5xl font-extrabold text-slate-800 mb-4 tracking-tight">
@@ -142,7 +142,7 @@ export default async function CourseOverviewPage({
                   <span className="font-bold text-green-800 flex items-center gap-2">
                     <span aria-hidden>🏆</span> Your Adventure Progress
                   </span>
-                  <span className="text-sm font-bold text-green-700 bg-white px-3 py-1 rounded-full border border-green-200">
+                  <span className="text-base font-bold text-green-700 bg-white px-3 py-1 rounded-full border border-green-200">
                     {completedCount}/{published.length} completed
                   </span>
                 </div>
@@ -161,7 +161,7 @@ export default async function CourseOverviewPage({
                 </div>
 
                 <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <p className="text-green-800 font-medium text-sm">
+                  <p className="text-green-800 font-medium text-base">
                     {progress === 100
                       ? "🎉 Amazing! You've completed everything!"
                       : nextChapter
@@ -229,7 +229,7 @@ export default async function CourseOverviewPage({
                         </h3>
                         <span
                           className={cn(
-                            "text-xs font-bold uppercase tracking-wider",
+                            "text-sm font-bold uppercase tracking-wider",
                             ended ? "text-slate-500" : "text-red-500"
                           )}
                         >
@@ -238,7 +238,7 @@ export default async function CourseOverviewPage({
                       </div>
                     </div>
 
-                    <div className="space-y-2 text-sm text-slate-600 font-medium">
+                    <div className="space-y-2 text-base text-slate-600 font-medium">
                       <div className="flex items-center gap-2">
                         <Calendar className="h-4 w-4 shrink-0 text-slate-400" />
                         {date.toLocaleDateString("en-US", {
@@ -305,7 +305,7 @@ export default async function CourseOverviewPage({
                       <h3 className="text-xl sm:text-2xl font-black text-slate-600">
                         Week {week.weekNumber}
                       </h3>
-                      <p className="text-sm sm:text-base font-bold text-slate-600">
+                      <p className="text-base font-bold text-slate-600">
                         {describeLock(week, now)}
                       </p>
                     </div>
@@ -314,7 +314,7 @@ export default async function CourseOverviewPage({
                     {week.chapters.map((chapter) => (
                       <li
                         key={chapter._id}
-                        className="rounded-xl border-2 border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-500"
+                        className="rounded-xl border-2 border-slate-200 bg-white px-4 py-2.5 text-base font-medium text-slate-500"
                       >
                         {chapter.title}
                       </li>
@@ -342,7 +342,7 @@ export default async function CourseOverviewPage({
                         <h3 className={cn("text-xl sm:text-2xl font-black", theme.title)}>
                           Week {week.weekNumber}
                         </h3>
-                        <p className="text-sm sm:text-base font-medium text-slate-600">
+                        <p className="text-base font-medium text-slate-600">
                           {done}/{week.chapters.length} video
                           {week.chapters.length !== 1 && "s"} done
                         </p>
@@ -350,7 +350,7 @@ export default async function CourseOverviewPage({
                     </div>
                     <span
                       className={cn(
-                        "shrink-0 px-3 sm:px-4 py-1.5 text-xs sm:text-sm rounded-xl font-bold border-2",
+                        "shrink-0 px-3 sm:px-4 py-1.5 text-base rounded-xl font-bold border-2",
                         isWeekDone
                           ? "bg-green-100 text-green-800 border-green-200"
                           : "bg-white text-slate-700 border-slate-200"
@@ -401,7 +401,7 @@ export default async function CourseOverviewPage({
                                 {chapter.title}
                               </h4>
                               {summary && (
-                                <p className="text-sm text-slate-500 mt-1 line-clamp-2 sm:line-clamp-1 font-medium">
+                                <p className="text-base text-slate-500 mt-1 line-clamp-2 sm:line-clamp-1 font-medium">
                                   {summary}
                                 </p>
                               )}

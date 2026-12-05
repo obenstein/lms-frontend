@@ -58,7 +58,7 @@ export default async function AssignmentDetailPage({
         <div className="mb-6">
           <Link
             href={`/courses/${courseId}/overview`}
-            className="inline-flex items-center px-4 py-2 rounded-full bg-white text-blue-600 font-bold hover:bg-blue-50 transition-colors shadow-sm text-sm border-2 border-blue-100 hover:border-blue-200"
+            className="inline-flex items-center px-4 py-2 rounded-full bg-white text-blue-600 font-bold hover:bg-blue-50 transition-colors shadow-sm text-base border-2 border-blue-100 hover:border-blue-200"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Journey Map
@@ -88,7 +88,7 @@ export default async function AssignmentDetailPage({
                         <h1 className="text-2xl md:text-3xl font-black text-slate-800 tracking-tight">
                             {assignment.title}
                         </h1>
-                        <p className="text-slate-500 font-bold flex items-center gap-2 mt-1 uppercase tracking-wider text-xs">
+                        <p className="text-slate-500 font-bold flex items-center gap-2 mt-1 uppercase tracking-wider text-sm">
                             <Scroll className="h-4 w-4 text-indigo-400" />
                             Assignment Brief
                         </p>
@@ -109,7 +109,7 @@ export default async function AssignmentDetailPage({
                         <Clock className="h-6 w-6" />
                     </div>
                     <div>
-                        <p className="text-xs font-bold text-orange-700 uppercase tracking-wider">Deadline</p>
+                        <p className="text-sm font-bold text-orange-700 uppercase tracking-wider">Deadline</p>
                         <p className="text-lg font-bold text-orange-900">{formatDate(dueDate)}</p>
                     </div>
                 </div>
@@ -120,7 +120,7 @@ export default async function AssignmentDetailPage({
                             <Download className="h-6 w-6" />
                         </div>
                         <div>
-                             <p className="text-xs font-bold text-blue-700 uppercase tracking-wider">Resources</p>
+                             <p className="text-sm font-bold text-blue-700 uppercase tracking-wider">Resources</p>
                              <a
                                 href={assignment.fileUrl}
                                 target="_blank"

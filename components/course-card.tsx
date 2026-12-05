@@ -45,7 +45,7 @@ export const CourseCard = ({
         )}
 
         {category && (
-          <span className="absolute top-3 left-3 max-w-[80%] truncate rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-indigo-700 shadow-sm">
+          <span className="absolute top-3 left-3 max-w-[80%] truncate rounded-full bg-white/90 px-3 py-1 text-sm font-bold text-indigo-700 shadow-sm">
             {category}
           </span>
         )}
@@ -68,7 +68,7 @@ export const CourseCard = ({
           {title}
         </h3>
 
-        <div className="flex w-fit items-center gap-1 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100 text-indigo-600 text-sm font-bold mb-4">
+        <div className="flex w-fit items-center gap-1 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100 text-indigo-600 text-base font-bold mb-4">
           <BookOpen className="h-4 w-4" />
           {chaptersLength} {chaptersLength === 1 ? "video" : "videos"}
         </div>
@@ -83,7 +83,7 @@ export const CourseCard = ({
             />
           ) : (
             <div className="flex items-center justify-between">
-              <span className="text-indigo-600 text-sm font-bold">Start Adventure</span>
+              <span className="text-indigo-600 text-base font-bold">Start Adventure</span>
               <div className="bg-indigo-50 p-2 rounded-full group-hover:bg-indigo-500 transition-colors">
                 <Rocket className="h-4 w-4 text-indigo-400 group-hover:text-white transition-colors" />
               </div>

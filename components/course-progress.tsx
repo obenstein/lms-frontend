@@ -13,8 +13,8 @@ const colorByVariant = {
 }
 
 const sizeByVariant = {
-    default: "text-sm",
-    sm: "text-xs"
+    default: "text-base",
+    sm: "text-sm"
 }
 
  export const CourseProgress = ({ value, variant, size }: courseProgressProps) => {

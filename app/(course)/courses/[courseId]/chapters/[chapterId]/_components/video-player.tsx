@@ -31,7 +31,7 @@ const Notice = ({
   <div className="absolute inset-0 flex items-center justify-center flex-col gap-y-2 sm:gap-y-3 bg-neutral-800 px-6 text-center">
     <Icon className="h-8 w-8 sm:h-12 sm:w-12 text-yellow-300" />
     <p className="text-base sm:text-xl font-bold text-white">{title}</p>
-    {message && <p className="text-xs sm:text-base text-neutral-300">{message}</p>}
+    {message && <p className="text-base text-neutral-300">{message}</p>}
   </div>
 );
 
