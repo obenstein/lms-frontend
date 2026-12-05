@@ -17,9 +17,22 @@ import {
 } from "@/components/ui/dialog";
 
 /** Shows a new password once, with a copy button and what to tell the student. */
-const PasswordReveal = ({ email, password }: { email: string; password: string }) => {
+const PasswordReveal = ({
+  email,
+  username,
+  password,
+}: {
+  email: string;
+  username?: string | null;
+  password: string;
+}) => {
   const [copied, setCopied] = useState(false);
-  const loginText = `Roboautomators login\nEmail: ${email}\nPassword: ${password}\nPlease change your password after you log in (profile menu > Manage account > Security).`;
+  const loginText = [
+    "Roboautomators login",
+    username ? `Username: ${username}` : `Email: ${email}`,
+    `Password: ${password}`,
+    "Please change your password after you log in (profile menu > Manage account > Security).",
+  ].join("\n");
 
   const copy = async () => {
     try {
@@ -34,7 +47,13 @@ const PasswordReveal = ({ email, password }: { email: string; password: string }
   return (
     <div className="space-y-3">
       <div className="rounded-lg border bg-slate-50 p-4">
-        <p className="text-sm text-muted-foreground">Email</p>
+        {username && (
+          <>
+            <p className="text-sm text-muted-foreground">Username (use this to log in)</p>
+            <p className="font-mono text-xl font-semibold">{username}</p>
+          </>
+        )}
+        <p className={username ? "mt-3 text-sm text-muted-foreground" : "text-sm text-muted-foreground"}>Email</p>
         <p className="font-medium break-all">{email}</p>
         <p className="mt-3 text-sm text-muted-foreground">Password</p>
         <p className="font-mono text-2xl tracking-wider select-all">{password}</p>
@@ -54,13 +73,15 @@ const PasswordReveal = ({ email, password }: { email: string; password: string }
 export const AddStudentButton = ({ onCreated }: { onCreated: () => void }) => {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [saving, setSaving] = useState(false);
-  const [created, setCreated] = useState<{ email: string; password: string } | null>(null);
+  const [created, setCreated] = useState<{ email: string; username: string; password: string } | null>(null);
 
   const reset = () => {
     setEmail("");
+    setUsername("");
     setFirstName("");
     setLastName("");
     setCreated(null);
@@ -70,8 +91,8 @@ export const AddStudentButton = ({ onCreated }: { onCreated: () => void }) => {
     e.preventDefault();
     setSaving(true);
     try {
-      const res = await axios.post("/api/teacher/students", { email, firstName, lastName });
-      setCreated({ email: res.data.email, password: res.data.password });
+      const res = await axios.post("/api/teacher/students", { email, username, firstName, lastName });
+      setCreated({ email: res.data.email, username: res.data.username, password: res.data.password });
       onCreated();
     } catch (error) {
       const message = axios.isAxiosError(error) ? error.response?.data?.message : undefined;
@@ -105,13 +126,31 @@ export const AddStudentButton = ({ onCreated }: { onCreated: () => void }) => {
 
         {created ? (
           <>
-            <PasswordReveal email={created.email} password={created.password} />
+            <PasswordReveal email={created.email} username={created.username} password={created.password} />
             <DialogFooter>
               <Button onClick={() => setOpen(false)}>Done</Button>
             </DialogFooter>
           </>
         ) : (
           <form onSubmit={submit} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="student-username">Username</Label>
+              <Input
+                id="student-username"
+                required
+                autoComplete="off"
+                value={username}
+                onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/\s+/g, ""))}
+                placeholder="e.g. hassan_k"
+                minLength={4}
+                maxLength={64}
+                pattern="[a-z0-9_\-]{4,64}"
+                title="4 to 64 characters: lowercase letters, numbers, _ or -"
+              />
+              <p className="text-xs text-muted-foreground">
+                The student logs in with this. 4 or more characters: lowercase letters, numbers, _ or -.
+              </p>
+            </div>
             <div className="space-y-2">
               <Label htmlFor="student-email">Email</Label>
               <Input
@@ -134,7 +173,7 @@ export const AddStudentButton = ({ onCreated }: { onCreated: () => void }) => {
               </div>
             </div>
             <DialogFooter>
-              <Button type="submit" disabled={saving || !email}>
+              <Button type="submit" disabled={saving || !email || username.length < 4}>
                 {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Create account
               </Button>
@@ -152,7 +191,7 @@ export const ResetPasswordDialog = ({
   open,
   onOpenChange,
 }: {
-  student: { id: string; email: string; name: string } | null;
+  student: { id: string; email: string; username?: string | null; name: string } | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) => {
@@ -191,7 +230,7 @@ export const ResetPasswordDialog = ({
         </DialogHeader>
         {password && student ? (
           <>
-            <PasswordReveal email={student.email} password={password} />
+            <PasswordReveal email={student.email} username={student.username} password={password} />
             <DialogFooter>
               <Button onClick={() => onOpenChange(false)}>Done</Button>
             </DialogFooter>
