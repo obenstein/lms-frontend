@@ -9,9 +9,11 @@ interface sidebarItemProps {
   icon: LucideIcon;
   label: string;
   href: string;
+  /** Optional status pill shown at the right (e.g. "Live now"). */
+  badge?: React.ReactNode;
 }
 
-const SidebarItem = ({ icon: Icon, label, href }: sidebarItemProps) => {
+const SidebarItem = ({ icon: Icon, label, href, badge }: sidebarItemProps) => {
   const pathname = usePathname();
 
   const isActive =
@@ -32,21 +34,25 @@ const SidebarItem = ({ icon: Icon, label, href }: sidebarItemProps) => {
       )}
     >
       <div className={cn(
-        "flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-200",
+        "flex shrink-0 items-center justify-center w-10 h-10 rounded-xl transition-all duration-200",
         isActive ? "bg-blue-200 text-blue-700" : "bg-slate-100 text-slate-500 group-hover:bg-blue-100 group-hover:text-blue-600"
       )}>
         <Icon size={22} />
       </div>
 
-      <span className={cn(
-        "text-base font-bold",
-        isActive && "text-blue-800"
-      )}>
-        {label}
-      </span>
+      <div className="flex min-w-0 flex-col items-start gap-1">
+        <span className={cn(
+          "text-base font-bold",
+          isActive && "text-blue-800"
+        )}>
+          {label}
+        </span>
+        {/* Status pill sits under the label so it fits the narrow sidebar */}
+        {badge}
+      </div>
 
       {isActive && (
-        <div className="ml-auto w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
+        <div className="ml-auto w-2 h-2 shrink-0 rounded-full bg-blue-600 animate-pulse" />
       )}
     </Link>
   );

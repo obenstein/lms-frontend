@@ -12,6 +12,8 @@ import { getCourseEntitlement } from "@/lib/auth-guards";
 import { describeLock, organizeChaptersByWeeks } from "@/lib/course-progression";
 import { toPlainText } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { getLiveStatus } from "@/lib/live-session-status";
+import { LocalDateTime } from "@/components/local-date-time";
 
 import { Button } from "@/components/ui/button";
 import { SideQuest } from "../_components/side-quest";
@@ -36,12 +38,9 @@ interface LiveSession {
   _id: string;
   title: string;
   startTime: string;
+  durationMinutes?: number | null;
   joinLink: string;
 }
-
-// Generous on purpose: start times carry no time zone, so a session is only
-// called "ended" once its start is a full day behind.
-const SESSION_ENDED_AFTER_MS = 24 * 60 * 60 * 1000;
 
 const LEVEL_THEMES = [
   { bg: "bg-blue-50", border: "border-blue-200", title: "text-blue-700" },
@@ -91,8 +90,9 @@ export default async function CourseOverviewPage({
   const nextLockedWeek = weeks.find((week) => !week.isUnlocked);
 
   // Upcoming sessions first (soonest at the top), then past ones (latest first).
+  // Same rule as the Live Sessions page: ended once start + length has passed.
   const isEnded = (session: LiveSession) =>
-    now.getTime() - new Date(session.startTime).getTime() > SESSION_ENDED_AFTER_MS;
+    getLiveStatus(session.startTime, session.durationMinutes, now).kind === "ended";
   const time = (session: LiveSession) => new Date(session.startTime).getTime();
   const liveSessions = [
     ...sessions.filter((s) => !isEnded(s)).sort((a, b) => time(a) - time(b)),
@@ -201,7 +201,6 @@ export default async function CourseOverviewPage({
 
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
               {liveSessions.map((session) => {
-                const date = new Date(session.startTime);
                 const ended = isEnded(session);
 
                 return (
@@ -241,16 +240,14 @@ export default async function CourseOverviewPage({
                     <div className="space-y-2 text-base text-slate-600 font-medium">
                       <div className="flex items-center gap-2">
                         <Calendar className="h-4 w-4 shrink-0 text-slate-400" />
-                        {date.toLocaleDateString("en-US", {
-                          weekday: "short",
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric",
-                        })}
+                        <LocalDateTime
+                          iso={session.startTime}
+                          options={{ weekday: "short", year: "numeric", month: "short", day: "numeric" }}
+                        />
                       </div>
                       <div className="flex items-center gap-2">
                         <Clock className="h-4 w-4 shrink-0 text-slate-400" />
-                        {date.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
+                        <LocalDateTime iso={session.startTime} options={{ hour: "numeric", minute: "2-digit" }} />
                       </div>
                     </div>
 

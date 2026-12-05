@@ -14,6 +14,7 @@ export async function POST(req: Request) {
       title,
       description,
       startTime,
+      durationMinutes,
       invitees: [studentId],
       joinLink,
     } = await req.json();
@@ -27,6 +28,7 @@ export async function POST(req: Request) {
       title,
       description,
       startTime,
+      durationMinutes,
       invitees: [studentId],
       joinLink,
     });

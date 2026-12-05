@@ -20,8 +20,22 @@ interface Session {
   title: string;
   description: string;
   startTime: string;
+  durationMinutes?: number | null;
   joinLink: string;
 }
+
+const DURATION_OPTIONS = [30, 45, 60, 90, 120];
+
+// <input type="datetime-local"> works in the teacher's local time with no
+// time zone. Convert to a real instant (ISO, UTC) before saving, and back to
+// local time when editing, so students in any time zone see the right time and
+// the "Starts in" / "Live now" badge is accurate.
+const localInputToIso = (value: string) => new Date(value).toISOString();
+const isoToLocalInput = (iso: string) => {
+  const d = new Date(iso);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
 
 export default function LiveSessionForm({ studentId }: Props) {
   const router = useRouter();
@@ -33,6 +47,7 @@ export default function LiveSessionForm({ studentId }: Props) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [startTime, setStartTime] = useState("");
+  const [durationMinutes, setDurationMinutes] = useState(60);
   const [joinLink, setJoinLink] = useState("");
 
   useEffect(() => {
@@ -53,6 +68,7 @@ export default function LiveSessionForm({ studentId }: Props) {
     setTitle("");
     setDescription("");
     setStartTime("");
+    setDurationMinutes(60);
     setJoinLink("");
     setSelectedSession(null);
   };
@@ -69,7 +85,8 @@ export default function LiveSessionForm({ studentId }: Props) {
         await axios.patch(`/api/teacher/livesession/${selectedSession._id}`, {
           title,
           description,
-          startTime,
+          startTime: localInputToIso(startTime),
+          durationMinutes,
           joinLink,
         });
         toast.success("Session updated!");
@@ -77,7 +94,8 @@ export default function LiveSessionForm({ studentId }: Props) {
         await axios.post(`/api/teacher/livesession`, {
           title,
           description,
-          startTime,
+          startTime: localInputToIso(startTime),
+          durationMinutes,
           invitees: [studentId],
           joinLink,
         });
@@ -99,7 +117,8 @@ export default function LiveSessionForm({ studentId }: Props) {
     setSelectedSession(session);
     setTitle(session.title);
     setDescription(session.description);
-    setStartTime(session.startTime.slice(0, 16));
+    setStartTime(isoToLocalInput(session.startTime));
+    setDurationMinutes(session.durationMinutes ?? 60);
     setJoinLink(session.joinLink);
     setIsEditing(true);
   };
@@ -173,6 +192,26 @@ export default function LiveSessionForm({ studentId }: Props) {
                 value={startTime} 
                 onChange={(e) => setStartTime(e.target.value)} 
               />
+              <p className="text-xs text-muted-foreground">In your local time.</p>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="durationMinutes">Length</Label>
+              <select
+                id="durationMinutes"
+                value={durationMinutes}
+                onChange={(e) => setDurationMinutes(Number(e.target.value))}
+                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {DURATION_OPTIONS.map((m) => (
+                  <option key={m} value={m}>
+                    {m} minutes
+                  </option>
+                ))}
+              </select>
+              <p className="text-xs text-muted-foreground">
+                Students see &quot;Live now&quot; from the start time until the session ends.
+              </p>
             </div>
             
             <div className="space-y-2">
