@@ -67,28 +67,10 @@ export async function PATCH(
         }
       }
 
-      // Mux can refuse a new asset (its free plan caps how many it stores).
-      // Never delete other assets to make room: they are other chapters'
-      // videos. The chapter keeps its uploaded file, which the player falls
-      // back to when there is no Mux copy.
-      let asset;
-      try {
-        asset = await Video.video.assets.create({
-          inputs: [{ url: values.videoUrl }],
-          playback_policy: ["public"],
-          test: false,
-        });
-      } catch (error) {
-        console.error("[MUX_CREATE_ERROR] Chapter will play its original file", chapterId, error);
-      }
-
-      updateValues = {
-        ...updateValues,
-        // null, not undefined: Mongoose skips undefined and would keep the
-        // previous video's ids.
-        assetId: asset?.id ?? null,
-        playbackId: asset?.playback_ids?.[0]?.id ?? null,
-      };
+      // New videos are not sent to Mux: they play straight from the uploaded
+      // file. null, not undefined: Mongoose skips undefined and would keep the
+      // previous video's Mux ids.
+      updateValues = { ...updateValues, assetId: null, playbackId: null };
     }
 
     const chapter = await ChapterModel.findOneAndUpdate(
