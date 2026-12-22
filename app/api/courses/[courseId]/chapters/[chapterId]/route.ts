@@ -67,45 +67,10 @@ export async function PATCH(
         }
       }
 
-      let asset;
-      try {
-        asset = await Video.video.assets.create({
-          inputs: [{ url: values.videoUrl }],
-          playback_policy: ["public"],
-          test: false,
-        });
-      } catch (error: any) {
-        console.log("[MUX_CREATE_ERROR]", error);
-        if (
-          error?.message?.includes("Free plan is limited to 10 assets") ||
-          error?.status === 400
-        ) {
-          console.log("[MUX_AUTO_CLEANUP] Limit reached. Attempting to delete oldest asset...");
-          const assets = await Video.video.assets.list({ limit: 100 });
-          if (assets.data.length > 0) {
-            const oldestAsset = assets.data.sort(
-              (a, b) => Number(a.created_at) - Number(b.created_at)
-            )[0];
-            if (oldestAsset) {
-              await Video.video.assets.delete(oldestAsset.id);
-              console.log(`[MUX_AUTO_CLEANUP] Deleted oldest asset: ${oldestAsset.id}`);
-              asset = await Video.video.assets.create({
-                inputs: [{ url: values.videoUrl }],
-                playback_policy: ["public"],
-                test: false,
-              });
-            }
-          }
-        } else {
-          throw error;
-        }
-      }
-
-      updateValues = {
-        ...updateValues,
-        assetId: asset?.id,
-        playbackId: asset?.playback_ids?.[0]?.id,
-      };
+      // New videos are not sent to Mux: they play straight from the uploaded
+      // file. null, not undefined: Mongoose skips undefined and would keep the
+      // previous video's Mux ids.
+      updateValues = { ...updateValues, assetId: null, playbackId: null };
     }
 
     const chapter = await ChapterModel.findOneAndUpdate(

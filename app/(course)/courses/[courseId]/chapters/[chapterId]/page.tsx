@@ -63,6 +63,7 @@ export default async function ChapterIdPage({
               courseId={courseId}
               nextChapterId={nextChapter?._id}
               playbackId={chapter.playbackId}
+              videoUrl={chapter.videoUrl}
               isLocked={isLocked}
               lockMessage={chapter.lockMessage}
             />
