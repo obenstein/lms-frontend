@@ -77,6 +77,7 @@ export const getChapters = async ({ userId, chapterId, courseId }: GetChaptersPr
       isLocked,
       lockMessage: describeLock(status, now),
       playbackId: isLocked ? null : chapter.playbackId ?? null,
+      videoUrl: isLocked ? null : chapter.videoUrl ?? null,
       attachments: isLocked ? [] : [...chapter.attachments],
       assignments: assignments.map((assignment) => ({
         _id: String(assignment._id),

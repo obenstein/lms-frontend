@@ -9,12 +9,12 @@ import toast from "react-hot-toast";
 import { Pencil, PlusCircle, VideoIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FileUpload } from "@/components/file-upload";
-import  MuxPlayer,{ MaxResolution } from "@mux/mux-player-react"
+import { ChapterVideoPlayer } from "@/components/chapter-video-player";
 
 interface chapterVideoFormProps {
   intialData: {
     videoUrl: string;
-    playbackId: string;
+    playbackId?: string | null;
   };
   courseId: string;
   chapterId: string;
@@ -72,7 +72,11 @@ const ChapterVideoForm = ({ intialData, courseId, chapterId }: chapterVideoFormP
           </div>
         ) : (
           <div className="relative aspect-video mt-2">
-            <MuxPlayer playbackId={intialData.playbackId ||  ""}  />
+            <ChapterVideoPlayer
+              key={intialData.videoUrl}
+              playbackId={intialData.playbackId}
+              videoUrl={intialData.videoUrl}
+            />
           </div>
         ))}
       {isEditing && (
